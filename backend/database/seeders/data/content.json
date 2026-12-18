@@ -1,0 +1,212 @@
+{
+  "settings": {
+    "company_name": "StomFarm",
+    "legal_name": "StomFarm MMC",
+    "founded_year": "2012",
+    "brand_year": "2018",
+    "logo": "img/logo.png",
+    "logo_mark": "img/logo-mark.png",
+    "hero_image": "img/hero.jpg",
+    "about_image": "img/office.jpg",
+    "warehouse_image": "img/warehouse.jpg",
+    "warehouse_image_2": "img/warehouse-boxes.jpg",
+    "hero_title": {
+      "az": "Peşəkar stomatoloji həllər, etibarlı gələcək",
+      "en": "Bright smile dentistry today, healthier tomorrows",
+      "ru": "Надежное стоматологическое сегодня, успешное будущее"
+    },
+    "hero_text": {
+      "az": "Keyfiyyətli məhsullar, geniş çeşid, beynəlxalq əməkdaşlıq və peşəkar xidmətlə stomatologiyanın inkişafına dəyər qatırıq.",
+      "en": "High-quality products, a wide range, and reliable service for the development of dentistry. Partner with StomFarm.",
+      "ru": "Качественные товары, широкий ассортимент и профессиональный сервис — наш вклад в развитие стоматологии."
+    },
+    "slogan": {
+      "az": "StomFarm — diş sağlamlığı üçün güvən, keyfiyyət və innovasiya!",
+      "en": "StomFarm — for a healthier smile: reliability, quality and innovation!",
+      "ru": "StomFarm — надежность, качество и инновации для здоровья полости рта!"
+    },
+    "about_text": {
+      "az": [
+        "2012-ci ildən etibarən Dentalshop adı ilə stomatoloji sahədə fəaliyyətə başlamışıq.",
+        "2018-ci ildən etibarən StomFarm adı altında peşəkar dental həllər təqdim edirik.",
+        "Dentalshop Marketplace platforması ilə ölkədə stomatoloji məhsulların təqdim olunduğu vahid marketplace modelini formalaşdırmışıq.",
+        "Dünyanın tanınmış dental brendləri ilə əməkdaşlıq edərək müasir stomatoloji həlləri Azərbaycan bazarına təqdim edirik."
+      ],
+      "en": [
+        "Since 2012 we have been operating in the dental field under the name Dentalshop.",
+        "Since 2018 we have been distributing high-quality dental products under the StomFarm brand.",
+        "With the Dentalshop Marketplace platform, we were the first in the country to introduce a marketplace model for dental products.",
+        "By partnering with globally recognized dental brands, we supply modern dentistry products to the Azerbaijani market."
+      ],
+      "ru": [
+        "С 2012 года под брендом Dentalshop мы начали деятельность в сфере стоматологии.",
+        "С 2018 года под названием StomFarm мы представляем на рынке высококачественные стоматологические материалы.",
+        "С помощью платформы Dentalshop Marketplace мы стали первой в стране платформой, предлагающей стоматологические товары по модели маркетплейса.",
+        "Сотрудничая с ведущими мировыми стоматологическими брендами, мы поставляем современные стоматологические материалы на рынок Азербайджана."
+      ]
+    },
+    "mission": {
+      "az": "Məqsədimiz — stomatologiya sahəsində etibarlı həllər təqdim edərək, müştərilərimizin uğuruna töhfə verməkdir.",
+      "en": "Our goal is to provide reliable products in the field of dentistry and contribute to the success of our customers.",
+      "ru": "Наша цель — способствовать развитию стоматологии, предоставляя качественные материалы, и вносить вклад в успех наших клиентов."
+    },
+    "logistics_text": {
+      "az": "Güclü logistika və anbar infrastrukturumuz ilə məhsulların təhlükəsiz, operativ və davamlı şəkildə idarə olunmasını təmin edirik.",
+      "en": "We ensure that our products are stored safely, handled efficiently and delivered reliably through our strong logistics and warehouse infrastructure.",
+      "ru": "Благодаря современной логистической и складской инфраструктуре мы обеспечиваем бесперебойное, оперативное и эффективное управление поставками нашей продукции."
+    },
+    "address": {
+      "az": "Bakı şəhəri, Nərimanov rayonu",
+      "en": "Narimanov district, Baku, Azerbaijan",
+      "ru": "г. Баку, Наримановский район"
+    },
+    "working_hours": { "az": "", "en": "", "ru": "" },
+    "phones": ["+994505115141"],
+    "emails": ["info@dentalshop.az"],
+    "map_query": "Nərimanov rayonu, Bakı, Azərbaycan",
+    "map_lat": "40.4093",
+    "map_lng": "49.8671",
+    "marketplace_url": "https://dentalshop.az",
+    "social_instagram": "",
+    "social_facebook": "",
+    "social_tiktok": "",
+    "social_linkedin": "",
+    "social_youtube": "",
+    "social_whatsapp": "https://wa.me/994505115141"
+  },
+
+  "stats": [
+    { "value": "2012", "label": { "az": "ildən fəaliyyətdəyik", "en": "operating since", "ru": "работаем с года" } },
+    { "value": "10+", "label": { "az": "ölkədən tərəfdaş brendlər", "en": "brands from different countries", "ru": "брендов из разных стран" } },
+    { "value": "20+", "label": { "az": "beynəlxalq tərəfdaşlıq", "en": "international partnerships", "ru": "международных партнеров" } },
+    { "value": "1000+", "label": { "az": "aktiv müştəri", "en": "active customers", "ru": "активных клиентов" } },
+    { "value": "2500+", "label": { "az": "məhsul çeşidi", "en": "product range", "ru": "наименований продукции" } },
+    { "value": "7/24", "label": { "az": "müştəri dəstəyi", "en": "customer support", "ru": "поддержка клиентов" } }
+  ],
+
+  "values": [
+    { "icon": "shield", "title": { "az": "Etibar", "en": "Reliability", "ru": "Доверие" },
+      "text": { "az": "Etibarlı məhsullar və uzunmüddətli tərəfdaşlıqlar qururuq.", "en": "We build long-term partnerships based on reliable products and services.", "ru": "Мы формируем долгосрочные отношения, предлагая качественные продукцию и услуги." } },
+    { "icon": "award", "title": { "az": "Keyfiyyət", "en": "High quality", "ru": "Качество" },
+      "text": { "az": "Yüksək keyfiyyətli məhsullar və beynəlxalq standartlara uyğun xidmət.", "en": "High-quality products and services compliant with international standards.", "ru": "Высококачественные продукты и услуги, соответствующие международным стандартам." } },
+    { "icon": "globe", "title": { "az": "Beynəlxalq tərəfdaşlıqlar", "en": "International partnerships", "ru": "Международные партнерства" },
+      "text": { "az": "Dünyanın aparıcı dental brendləri ilə güclü və davamlı əməkdaşlıqlar.", "en": "Strong and sustainable partnerships with the world's leading dental brands.", "ru": "Сотрудничество с ведущими мировыми брендами в сфере стоматологии." } },
+    { "icon": "box", "title": { "az": "Geniş məhsul portfeli", "en": "Wide product portfolio", "ru": "Широкий ассортимент" },
+      "text": { "az": "Müasir stomatologiyanın bütün ehtiyaclarını qarşılayan geniş məhsul çeşidi.", "en": "A wide variety of products to meet all the needs of modern dentistry.", "ru": "Широкий ассортимент продукции, отвечающий всем потребностям современной стоматологии." } },
+    { "icon": "users", "title": { "az": "Peşəkar komanda", "en": "Professional team", "ru": "Профессиональная команда" },
+      "text": { "az": "Təcrübəli və ixtisaslı komanda ilə peşəkar dəstək və xidmət təqdim edirik.", "en": "Fast, high-quality service from an experienced and expert team.", "ru": "Опытная и квалифицированная команда предоставляет первоклассный сервис." } },
+    { "icon": "trending", "title": { "az": "Davamlı inkişaf", "en": "Sustainable development", "ru": "Постоянное развитие" },
+      "text": { "az": "Daim yenilənən yanaşma və innovativ həllərlə gələcəyə dəyər qatırıq.", "en": "We constantly create renewal, innovation and added value for the future.", "ru": "Мы постоянно обновляемся, внедряем инновации и уверенно движемся в будущее." } }
+  ],
+
+  "timeline": [
+    { "year": "2012", "title": { "az": "Başlanğıc", "en": "The start", "ru": "Начало" },
+      "text": { "az": "Dentalshop adı ilə stomatoloji sahədə fəaliyyətə başladıq.", "en": "Started operations in dentistry under the Dentalshop name.", "ru": "Мы начали деятельность в сфере стоматологии под брендом Dentalshop." } },
+    { "year": "2018", "title": { "az": "StomFarm", "en": "StomFarm", "ru": "StomFarm" },
+      "text": { "az": "StomFarm şirkəti yaradıldı.", "en": "StomFarm company was founded.", "ru": "Была создана компания StomFarm." } },
+    { "year": "", "title": { "az": "Dentalshop Marketplace", "en": "Dentalshop Marketplace", "ru": "Dentalshop Marketplace" },
+      "text": { "az": "Vahid marketplace platforması yaratdıq.", "en": "Created a unified marketplace platform.", "ru": "Мы создали платформу маркетплейса." } },
+    { "year": "", "title": { "az": "Beynəlxalq əməkdaşlıqlar", "en": "International cooperation", "ru": "Международные партнерства" },
+      "text": { "az": "Dünyanın aparıcı brendləri ilə güclü tərəfdaşlıqlar qurduq.", "en": "Established strong partnerships with the world's leading brands.", "ru": "Мы наладили сотрудничество с ведущими мировыми брендами." } },
+    { "year": "", "title": { "az": "Regional inkişaf", "en": "Regional development", "ru": "Региональное развитие" },
+      "text": { "az": "Bakı və Naxçıvanda fəaliyyətimizi genişləndirdik.", "en": "Expanded our activities in Baku and Nakhchivan.", "ru": "Мы расширили нашу деятельность в Баку и Нахчыване." } },
+    { "year": "", "title": { "az": "Bu gün", "en": "Today", "ru": "Сегодня" },
+      "text": { "az": "Geniş məhsul portfeli və peşəkar xidmətlə irəliyə davam edirik.", "en": "We continue to move forward with a wide product portfolio and professional service.", "ru": "Широкий ассортимент и профессиональные услуги — мы продолжаем двигаться вперед." } }
+  ],
+
+  "services": [
+    { "icon": "cart", "title": { "az": "Dental materiallar", "en": "Dental materials", "ru": "Стоматологические материалы" },
+      "text": { "az": "Yüksək keyfiyyətli dental materialların geniş çeşidi.", "en": "A wide range of high-quality dental materials.", "ru": "Широкий ассортимент высококачественных стоматологических материалов." } },
+    { "icon": "implant", "title": { "az": "Dental implantlar", "en": "Dental implants", "ru": "Стоматологические имплантаты" },
+      "text": { "az": "Dünyaca tanınmış brendlərin implant sistemləri.", "en": "Implant systems from world-renowned brands.", "ru": "Имплантационные системы от мировых брендов." } },
+    { "icon": "chair", "title": { "az": "Dental avadanlıqlar", "en": "Dental equipment", "ru": "Стоматологическое оборудование" },
+      "text": { "az": "Müasir texnoloji stomatoloji avadanlıqlar və həllər.", "en": "Modern technology dental equipment and units.", "ru": "Современные технологические стоматологические установки и оборудование." } },
+    { "icon": "tooth", "title": { "az": "Ortodontik məhsullar", "en": "Orthodontic products", "ru": "Ортодонтические продукты" },
+      "text": { "az": "Ortodontik müalicə üçün keyfiyyətli məhsul və sistemlər.", "en": "High-quality products and systems for orthodontic treatment.", "ru": "Высококачественные материалы и системы для ортодонтического лечения." } },
+    { "icon": "bottle", "title": { "az": "Dezinfeksiya və sterilizasiya", "en": "Disinfection and sterilization", "ru": "Дезинфекция и стерилизация" },
+      "text": { "az": "Təhlükəsiz və effektiv dezinfeksiya və sterilizasiya məhsulları.", "en": "Reliable and effective disinfection and sterilization products.", "ru": "Надежные и эффективные дезинфицирующие и стерилизационные препараты." } },
+    { "icon": "wrench", "title": { "az": "Texniki servis və dəstək", "en": "Technical service and support", "ru": "Технический сервис и поддержка" },
+      "text": { "az": "Avadanlıqlar üçün texniki servis, quraşdırma və texniki dəstək.", "en": "Technical service, maintenance and support for units.", "ru": "Техническое обслуживание, ремонт и техническая поддержка оборудования." } },
+    { "icon": "cap", "title": { "az": "Təlim və seminarlar", "en": "Training and seminars", "ru": "Обучение и семинары" },
+      "text": { "az": "Peşəkar inkişaf üçün təlimlər və seminar proqramları.", "en": "Training and seminar programs for the development of professionals.", "ru": "Обучающие программы и семинары для профессионального развития." } },
+    { "icon": "headset", "title": { "az": "Məsləhət və satış dəstəyi", "en": "Consultancy and sales support", "ru": "Консультации и продажная поддержка" },
+      "text": { "az": "Peşəkar məsləhət və satış sonrası dəstək xidmətləri.", "en": "Consultancy before and after sales and support services.", "ru": "Профессиональные консультации и сопровождение до и после продажи." } }
+  ],
+
+  "logistics": [
+    { "icon": "warehouse", "value": "5", "title": { "az": "logistika və anbar mərkəzi", "en": "logistics and warehouse centers", "ru": "логистических и складских центров" } },
+    { "icon": "pin", "value": "", "title": { "az": "Bakı və Naxçıvan üzrə fəaliyyət", "en": "Baku and Nakhchivan coverage area", "ru": "Баку и Нахчыван — зона деятельности" } },
+    { "icon": "truck", "value": "", "title": { "az": "Operativ təchizat sistemi", "en": "Operational supply system", "ru": "Оперативная система поставок" } },
+    { "icon": "clipboard", "value": "", "title": { "az": "Davamlı stok idarəetməsi", "en": "Continuous stock management", "ru": "Постоянное управление запасами" } }
+  ],
+
+  "regions": [
+    { "name": { "az": "Bakı", "en": "Baku", "ru": "Баку" }, "kind": "hq", "lat": 40.4093, "lng": 49.8671,
+      "address": { "az": "Nərimanov rayonu — baş ofis və anbar", "en": "Narimanov district — head office and warehouse", "ru": "Наримановский район — главный офис и склад" } },
+    { "name": { "az": "Naxçıvan MR", "en": "Nakhchivan AR", "ru": "Нахчыванская АР" }, "kind": "region", "lat": 39.2089, "lng": 45.4122, "address": { "az": "", "en": "", "ru": "" } },
+    { "name": { "az": "Zaqatala", "en": "Zaqatala", "ru": "Закатала" }, "kind": "region", "lat": 41.6316, "lng": 46.6433, "address": { "az": "", "en": "", "ru": "" } },
+    { "name": { "az": "Şirvan", "en": "Shirvan", "ru": "Ширван" }, "kind": "region", "lat": 39.9317, "lng": 48.9203, "address": { "az": "", "en": "", "ru": "" } },
+    { "name": { "az": "Bərdə", "en": "Barda", "ru": "Барда" }, "kind": "region", "lat": 40.3744, "lng": 47.1263, "address": { "az": "", "en": "", "ru": "" } }
+  ],
+
+  "brands": [
+    { "name": "NUNDA", "logo": "brands/nunda.jpg", "status": "current" },
+    { "name": "Likamed Instruments", "logo": "brands/likamed.jpg", "status": "current" },
+    { "name": "EasyInSmile", "logo": "brands/easyinsmile.jpg", "status": "current" },
+    { "name": "Apple Dental", "logo": "brands/appledental.jpg", "status": "current" },
+    { "name": "Vannini Dental Industry", "logo": "brands/vannini.jpg", "status": "current" },
+    { "name": "Ruson", "logo": "brands/ruson.jpg", "status": "current" },
+    { "name": "Ziann", "logo": "brands/ziann.jpg", "status": "current" },
+    { "name": "IZEN Implant", "logo": "brands/izen.jpg", "status": "current" },
+    { "name": "Esco Medco", "logo": "brands/esco-medco.jpg", "status": "current" }
+  ],
+
+  "local_partners": [],
+  "certificates": [],
+  "events": [],
+
+  "team": [
+    { "key": "director", "parent": null, "photo": "team/abasov-elnur.jpg", "leadership": true,
+      "name": { "az": "Elnur Abasov", "en": "Elnur Abasov", "ru": "Эльнур Абасов" },
+      "position": { "az": "Direktor", "en": "Director", "ru": "Директор" } },
+    { "key": "implant", "parent": "director", "photo": "team/ravan-nuraliyev.jpg", "leadership": true,
+      "name": { "az": "Ravan Nuraliyev", "en": "Ravan Nuraliyev", "ru": "Раван Нуралиев" },
+      "position": { "az": "İmplant Departamenti", "en": "Implant Department", "ru": "Отделение имплантологии" } },
+    { "key": "online", "parent": "director", "photo": "team/telman-mammadov.jpg", "leadership": true,
+      "name": { "az": "Telman Məmmədov", "en": "Telman Mammadov", "ru": "Тельман Мамедов" },
+      "position": { "az": "Online Satış Departamenti", "en": "Online Sales Department", "ru": "Отдел онлайн-продаж" } },
+    { "key": "sales", "parent": "director", "photo": "team/orxan-qurbanzade.jpg", "leadership": true,
+      "name": { "az": "Orxan Qurbanzadə", "en": "Orkhan Gurbanzada", "ru": "Орхан Гурбанзаде" },
+      "position": { "az": "Satış Müdiri", "en": "Sales Director", "ru": "Директор по продажам" } },
+    { "key": "finance", "parent": "director", "photo": "team/sabina-aslan.jpg", "leadership": true,
+      "name": { "az": "Sabina Aslan", "en": "Sabina Aslan", "ru": "Сабина Аслан" },
+      "position": { "az": "Maliyyə Departamenti", "en": "Finance Department", "ru": "Финансовый отдел" } },
+    { "key": "office", "parent": "director", "photo": "team/khazal-khalafova.jpg", "leadership": true,
+      "name": { "az": "Khazal Khalafova", "en": "Khazal Khalafova", "ru": "Хазал Халафова" },
+      "position": { "az": "Ofis Meneceri", "en": "Office Manager", "ru": "Офис-менеджер" } },
+    { "key": "brand", "parent": "director", "photo": "team/shebnem-sultanova.jpg", "leadership": true,
+      "name": { "az": "Şəbnəm Sultanova", "en": "Shabnam Sultanova", "ru": "Шабнам Султанова" },
+      "position": { "az": "Brand Menecer", "en": "Brand Manager", "ru": "Бренд-менеджер" } },
+    { "key": "s1", "parent": "sales", "photo": "team/turane-aliyeva.jpg", "leadership": false,
+      "name": { "az": "Turanə Əliyeva", "en": "Turana Aliyeva", "ru": "Турана Алиева" },
+      "position": { "az": "Satış Meneceri", "en": "Sales Manager", "ru": "Менеджер по продажам" } },
+    { "key": "s2", "parent": "sales", "photo": "team/azizov-alovsat.jpg", "leadership": false,
+      "name": { "az": "Əlövsət Əzizov", "en": "Alovsat Azizov", "ru": "Аловсат Азизов" },
+      "position": { "az": "Satış Meneceri", "en": "Sales Manager", "ru": "Менеджер по продажам" } },
+    { "key": "s3", "parent": "sales", "photo": "team/farid-camilzade.jpg", "leadership": false,
+      "name": { "az": "Farid Camilzadə", "en": "Farid Jamilzada", "ru": "Фарид Джамильзаде" },
+      "position": { "az": "Satış Meneceri", "en": "Sales Manager", "ru": "Менеджер по продажам" } },
+    { "key": "s4", "parent": "sales", "photo": "team/mahir-zeynalov.jpg", "leadership": false,
+      "name": { "az": "Mahir Zeynalov", "en": "Mahir Zeynalov", "ru": "Махир Зейналов" },
+      "position": { "az": "Satış Meneceri", "en": "Sales Manager", "ru": "Менеджер по продажам" } },
+    { "key": "s5", "parent": "sales", "photo": "team/anar-veliyev.jpg", "leadership": false,
+      "name": { "az": "Anar Vəliyev", "en": "Anar Valiyev", "ru": "Анар Велиев" },
+      "position": { "az": "Satış Meneceri", "en": "Sales Manager", "ru": "Менеджер по продажам" } }
+  ],
+
+  "catalogs": [
+    { "locale": "az", "file": "catalog/stomfarm-catalog-az.pdf", "cover": "img/catalog-cover.jpg", "title": { "az": "StomFarm kataloqu (AZ)", "en": "StomFarm catalogue (AZ)", "ru": "Каталог StomFarm (AZ)" } },
+    { "locale": "en", "file": "catalog/stomfarm-catalog-en.pdf", "cover": "img/catalog-cover.jpg", "title": { "az": "StomFarm kataloqu (EN)", "en": "StomFarm catalogue (EN)", "ru": "Каталог StomFarm (EN)" } },
+    { "locale": "ru", "file": "catalog/stomfarm-catalog-ru.pdf", "cover": "img/catalog-cover.jpg", "title": { "az": "StomFarm kataloqu (RU)", "en": "StomFarm catalogue (RU)", "ru": "Каталог StomFarm (RU)" } }
+  ]
+}
