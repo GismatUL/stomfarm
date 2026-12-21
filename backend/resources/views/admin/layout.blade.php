@@ -16,7 +16,14 @@ a{color:var(--navy)}
 .side{flex:1 1 250px;max-width:280px;background:var(--ink);color:#C9D2E6;padding:20px 14px;display:flex;flex-direction:column;gap:4px}
 .side .brand{display:flex;align-items:center;gap:10px;padding:6px 10px 18px;color:#fff;font-family:Oswald,sans-serif;font-size:20px;letter-spacing:.04em;text-decoration:none}
 .side .brand span{color:var(--orange)}
-.side h4{margin:16px 10px 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8592B3;font-weight:600}
+.side details{margin-top:8px}
+.side summary{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A3AFCB;font-weight:600;cursor:pointer;list-style:none;user-select:none}
+.side summary::-webkit-details-marker{display:none}
+.side summary::after{content:"";width:6px;height:6px;margin-right:4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}
+.side details[open]>summary::after{transform:rotate(45deg)}
+.side summary:hover{background:#1C2D5C;color:#fff}
+.side summary:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+.side .sub{display:flex;flex-direction:column;gap:4px;margin:4px 0 4px 12px;padding-left:8px;border-left:1px solid #2A3B6B}
 .side a.nav{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:8px;color:#E6EBF5;text-decoration:none;font-size:14px}
 .side a.nav:hover{background:#1C2D5C}
 .side a.nav.on{background:var(--orange);color:var(--ink);font-weight:600}
@@ -76,15 +83,38 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);outline-
     @endphp
     <a class="nav {{ request()->routeIs('admin.messages.*') ? 'on' : '' }}" href="{{ route('admin.messages.index') }}">Müraciətlər @if($menuUnread)<span class="badge">{{ $menuUnread }}</span>@endif</a>
     @foreach ($menu as $group => $links)
-      <h4>{{ $group }}</h4>
-      @foreach ($links as $slug => $title)
-        <a class="nav {{ $current === $slug ? 'on' : '' }}" href="{{ route('admin.resource.index', $slug) }}">{{ $title }}</a>
-      @endforeach
+      <details data-group="{{ $group }}" @if($current && isset($links[$current])) open data-active @endif>
+        <summary>{{ $group }}</summary>
+        <div class="sub">
+          @foreach ($links as $slug => $title)
+            <a class="nav {{ $current === $slug ? 'on' : '' }}" href="{{ route('admin.resource.index', $slug) }}">{{ $title }}</a>
+          @endforeach
+        </div>
+      </details>
     @endforeach
-    <h4>Hesab</h4>
-    <a class="nav {{ request()->routeIs('admin.account') ? 'on' : '' }}" href="{{ route('admin.account') }}">Şifrəni dəyiş</a>
-    <form method="post" action="{{ route('admin.logout') }}">@csrf<button class="nav" style="all:unset;display:block;padding:9px 10px;color:#E6EBF5;cursor:pointer;font-size:14px">Çıxış</button></form>
+    <details data-group="Hesab" @if(request()->routeIs('admin.account')) open data-active @endif>
+      <summary>Hesab</summary>
+      <div class="sub">
+        <a class="nav {{ request()->routeIs('admin.account') ? 'on' : '' }}" href="{{ route('admin.account') }}">Şifrəni dəyiş</a>
+        <form method="post" action="{{ route('admin.logout') }}">@csrf<button class="nav" style="all:unset;display:block;padding:9px 10px;color:#E6EBF5;cursor:pointer;font-size:14px">Çıxış</button></form>
+      </div>
+    </details>
   </aside>
+  <script>
+  // Açıq/bağlı qrupları yadda saxla; aktiv səhifənin qrupu həmişə açıq gəlir.
+  (function () {
+    var key = 'admin-menu', state = {};
+    try { state = JSON.parse(localStorage.getItem(key)) || {}; } catch (e) {}
+    document.querySelectorAll('.side details').forEach(function (d) {
+      var name = d.dataset.group;
+      if (!('active' in d.dataset) && state[name]) d.open = true;
+      d.querySelector('summary').addEventListener('click', function () {
+        state[name] = !d.open; // click, brauzer vəziyyəti dəyişməzdən əvvəl gəlir
+        try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {}
+      });
+    });
+  })();
+  </script>
   <main class="main">
     @if (session('ok'))<div class="flash ok">{{ session('ok') }}</div>@endif
     @if ($errors->any())<div class="flash err">Xətaları düzəldin: {{ implode(' ', $errors->all()) }}</div>@endif
