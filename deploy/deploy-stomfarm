@@ -1,0 +1,67 @@
+#!/bin/bash
+# Installed as /usr/local/bin/deploy-stomfarm and run as the "stomfarm" user.
+# The GitHub Actions key can run only this script (forced command in authorized_keys).
+#   ssh stomfarm@VPS "backend <commit>"  < backend.tar.gz
+#   ssh stomfarm@VPS "frontend <commit>" < frontend.tar.gz
+set -euo pipefail
+umask 022
+
+APP=/var/www/stomfarm
+KEEP=3
+
+read -r part commit extra <<< "${SSH_ORIGINAL_COMMAND:-$*}" || true
+[[ "${part:-}" =~ ^(backend|frontend)$ && "${commit:-}" =~ ^[0-9a-f]{7,40}$ && -z "${extra:-}" ]] \
+  || { echo 'Usage: backend|frontend <commit>  (archive on stdin)' >&2; exit 2; }
+
+exec 9> "$APP/shared/deploy.lock"; flock 9
+
+release="$APP/releases/$part-$(date -u +%Y%m%d%H%M%S)-${commit:0:7}"
+mkdir "$release"
+switched=0
+trap '[[ $switched = 1 ]] || rm -rf "$release"' EXIT
+tar -xzf - -C "$release" --no-same-owner
+
+switch_to() { ln -sfn "$1" "$APP/$part.new"; mv -T "$APP/$part.new" "$APP/$part"; }
+
+if [[ $part = backend ]]; then
+  rm -rf "$release/storage"
+  ln -s "$APP/shared/storage" "$release/storage"
+  ln -s "$APP/shared/backend.env" "$release/.env"
+  cd "$release"
+  php artisan storage:link --force
+  php artisan migrate --force
+  if [[ ! -e "$APP/shared/.seeded" ]]; then
+    php artisan db:seed --force
+    touch "$APP/shared/.seeded"
+  fi
+  php artisan config:cache
+  php artisan route:cache
+  php artisan view:cache
+  switch_to "$release"; switched=1
+  php artisan cache:clear
+else
+  previous=$(readlink -f "$APP/frontend" || true)
+  switch_to "$release"; switched=1
+  sudo /usr/bin/systemctl restart stomfarm-web.service
+  ok=0
+  for _ in $(seq 20); do
+    curl -fsS -o /dev/null http://127.0.0.1:3001/az && { ok=1; break; }
+    sleep 1
+  done
+  if [[ $ok = 0 ]]; then
+    echo 'The new frontend does not answer.' >&2
+    if [[ -n "$previous" && -d "$previous" && "$previous" != "$release" ]]; then
+      echo 'Going back to the previous release.' >&2
+      switch_to "$previous"
+      sudo /usr/bin/systemctl restart stomfarm-web.service
+    fi
+    exit 1
+  fi
+fi
+
+# Keep the newest releases, and never remove the live one
+live=$(readlink -f "$APP/$part")
+ls -1d "$APP/releases/$part-"* | sort -r | tail -n +$((KEEP + 1)) | while read -r old; do
+  [[ "$old" = "$live" ]] || rm -rf "$old"
+done
+echo "Deployed $part ${commit:0:7}"
