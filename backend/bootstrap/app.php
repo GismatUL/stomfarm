@@ -12,6 +12,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Next.js on the same server forwards the contact form with the visitor's address in X-Forwarded-For;
+        // without this, all visitors would share one rate limit.
+        $middleware->trustProxies(at: ['127.0.0.1', '::1', '179.67.213.73']);
         $middleware->redirectGuestsTo(fn () => route('admin.login'));
         $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
     })
