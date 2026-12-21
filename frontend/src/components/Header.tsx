@@ -37,7 +37,7 @@ export default function Header({ locale, locales, logo, companyName, phone, emai
   const catalogHref = catalogUrl ?? `${base}#catalog`;
 
   return (
-    <>
+    <div className="site-top">
       <div className="topbar">
         <div className="wrap">
           <div className="contacts">
@@ -86,6 +86,6 @@ export default function Header({ locale, locales, logo, companyName, phone, emai
           </a>
         </nav>
       </header>
-    </>
+    </div>
   );
 }
