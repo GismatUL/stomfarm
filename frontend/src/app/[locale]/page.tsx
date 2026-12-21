@@ -9,6 +9,13 @@ import { eventDates, t, yearLabel } from '@/lib/i18n';
 import { formatPhone, mapLinks, telHref } from '@/lib/format';
 import { isLocale } from '@/lib/types';
 
+/** Keeps words like "StomFarm-a" on one line, so the suffix never wraps on its own. */
+function keepHyphenated(text: string) {
+  return text.split(/(\S+-\S+)/).map((part, i) =>
+    /\S+-\S+/.test(part) ? <span key={i} style={{ whiteSpace: 'nowrap' }}>{part}</span> : part,
+  );
+}
+
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -19,7 +26,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   const current = site.brands.filter((b) => b.status !== 'former');
   const former = site.brands.filter((b) => b.status === 'former');
-  const leaders = site.team.filter((m) => m.leadership).slice(0, 6);
   const catalogs = site.catalogs.filter((c) => c.url);
   const catalog = catalogs.find((c) => c.locale === l) ?? catalogs[0];
   const map = mapLinks(s.map_lat, s.map_lng, s.map_query || s.address);
@@ -78,7 +84,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div className="grid g-split">
             <div className="stack" style={{ gap: 20 }}>
               <p className="eb">{t(l, 'about_eyebrow')}</p>
-              <h2 className="d h2">{years && years > 0 ? t(l, 'about_title', { years }) : t(l, 'about_eyebrow')}</h2>
+              <h2 className="d h2">{keepHyphenated(years && years > 0 ? t(l, 'about_title', { years }) : t(l, 'about_eyebrow'))}</h2>
               <div className="stack" style={{ gap: 18, paddingTop: 8 }}>
                 {s.about_text.map((p, i) => {
                   const year = p.match(/(19|20)\d{2}/)?.[0];
@@ -194,30 +200,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   <div className="ico"><Icon name={sv.icon} /></div>
                   <strong style={{ color: 'var(--navy)' }}>{sv.title}</strong>
                   <span className="muted" style={{ fontSize: 14, lineHeight: 1.5 }}>{sv.text}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {leaders.length > 0 && (
-        <section id="team" className="section">
-          <div className="wrap">
-            <SectionHead
-              eyebrow={t(l, 'team_eyebrow')}
-              title={t(l, 'team_title')}
-              text={t(l, 'team_text')}
-              more={{ href: `${base}/team`, label: t(l, 'team_all') }}
-            />
-            <div className="grid g-auto-150" style={{ gap: 20 }}>
-              {leaders.map((m) => (
-                <div key={m.id} className="team-card">
-                  {m.photo ? <img className="photo round" src={m.photo} alt={m.name ?? ''} style={{ aspectRatio: '1 / 1' }} loading="lazy" /> : <div className="photo round" style={{ aspectRatio: '1 / 1' }} />}
-                  <div>
-                    <div className="n">{m.name}</div>
-                    <div className="p">{m.position}</div>
-                  </div>
                 </div>
               ))}
             </div>
