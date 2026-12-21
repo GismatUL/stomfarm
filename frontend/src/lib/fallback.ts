@@ -17,8 +17,13 @@ const pick = (v: unknown, locale: Locale): string => {
   return '';
 };
 
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH || '';
+
+// Catalogue PDFs are copied into public/fallback/catalog only by the GitHub Pages build (see .github/workflows/pages.yml).
+const WITH_CATALOGS = process.env.NEXT_PUBLIC_FALLBACK_CATALOGS === 'true';
+
 const img = (path: string | null | undefined) =>
-  path ? (path.startsWith('catalog/') ? null : `/fallback/${path}`) : null;
+  path ? (path.startsWith('catalog/') && !WITH_CATALOGS ? null : `${BASE}/fallback/${path}`) : null;
 
 export function fallbackSite(locale: Locale): SiteData {
   const c = content as Record<string, any>;
@@ -92,6 +97,8 @@ export function fallbackSite(locale: Locale): SiteData {
     regions: (c.regions as any[]).map((r, i) => ({
       id: i + 1, name: pick(r.name, locale), address: pick(r.address, locale), kind: r.kind, lat: r.lat, lng: r.lng, phone: null,
     })),
-    catalogs: [],
+    catalogs: WITH_CATALOGS
+      ? (c.catalogs as any[]).map((x, i) => ({ id: i + 1, title: pick(x.title, locale), locale: x.locale, url: img(x.file), cover: img(x.cover) }))
+      : [],
   };
 }

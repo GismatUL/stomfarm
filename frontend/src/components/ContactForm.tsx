@@ -5,13 +5,22 @@ import type { Locale } from '@/lib/types';
 
 type Labels = Record<'title' | 'name' | 'company' | 'contact' | 'message' | 'send' | 'sending' | 'ok' | 'err', string>;
 
-export default function ContactForm({ locale, labels }: { locale: Locale; labels: Labels }) {
+// On the static GitHub Pages copy there is no server: the form opens the visitor's mail app instead.
+const STATIC_SITE = process.env.NEXT_PUBLIC_STATIC_SITE === 'true';
+
+export default function ContactForm({ locale, labels, email }: { locale: Locale; labels: Labels; email?: string | null }) {
   const [state, setState] = useState<'idle' | 'sending' | 'ok' | 'err'>('idle');
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
+    if (STATIC_SITE) {
+      if (!email) return setState('err');
+      const body = [`${labels.name}: ${data.name}`, `${labels.company}: ${data.company}`, `${labels.contact}: ${data.contact}`, '', String(data.message)].join('\n');
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent(labels.title)}&body=${encodeURIComponent(body)}`;
+      return;
+    }
     setState('sending');
     try {
       const res = await fetch('/api/contact', {

@@ -3,6 +3,7 @@ import { getSite } from '@/lib/api';
 import { SITE_URL } from '@/lib/site-url';
 import { LOCALES } from '@/lib/types';
 
+export const dynamic = 'force-static';
 export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

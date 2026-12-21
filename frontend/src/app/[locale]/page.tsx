@@ -368,6 +368,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </div>
             <ContactForm
               locale={l}
+              email={s.emails[0] ?? null}
               labels={{
                 title: t(l, 'form_title'), name: t(l, 'form_name'), company: t(l, 'form_company'), contact: t(l, 'form_contact'),
                 message: t(l, 'form_message'), send: t(l, 'form_send'), sending: t(l, 'form_sending'), ok: t(l, 'form_ok'), err: t(l, 'form_err'),
