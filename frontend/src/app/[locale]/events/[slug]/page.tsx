@@ -5,7 +5,12 @@ import Icon from '@/components/Icon';
 import Lightbox from '@/components/Lightbox';
 import { getSite } from '@/lib/api';
 import { eventDates, t, typeLabels } from '@/lib/i18n';
-import { isLocale } from '@/lib/types';
+import { LOCALES, isLocale } from '@/lib/types';
+
+export async function generateStaticParams() {
+  const all = await Promise.all(LOCALES.map(async (locale) => (await getSite(locale)).events.map((e) => ({ locale, slug: e.slug }))));
+  return all.flat();
+}
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 

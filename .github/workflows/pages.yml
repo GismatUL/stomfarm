@@ -1,0 +1,75 @@
+# Static demo of the frontend on GitHub Pages: https://<owner>.github.io/<repo>/
+# It runs without the Laravel backend, on the brochure content in frontend/src/data/content.json.
+# The contact form opens the visitor's mail app instead of posting to the API.
+name: Deploy frontend to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['frontend/**', 'backend/database/seeders/assets/catalog/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+
+      - name: Prepare the static copy
+        run: |
+          # A static site has no server: drop the API routes, the language redirect and the per-event pages
+          # (events come from the admin, and this copy has none).
+          rm -rf src/app/api src/middleware.ts "src/app/[locale]/events/[slug]"
+          mkdir -p public/fallback/catalog
+          cp ../backend/database/seeders/assets/catalog/*.pdf public/fallback/catalog/
+
+      - name: Build
+        env:
+          GITHUB_PAGES: 'true'
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+          NEXT_PUBLIC_STATIC_SITE: 'true'
+          NEXT_PUBLIC_FALLBACK_CATALOGS: 'true'
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          NEXT_TELEMETRY_DISABLED: '1'
+        run: npx next build
+
+      - name: Home page redirect and Pages files
+        run: |
+          printf '%s\n' '<!doctype html><meta charset="utf-8"><title>StomFarm</title>' \
+            '<meta http-equiv="refresh" content="0; url=./az/"><link rel="canonical" href="./az/">' \
+            '<a href="./az/">StomFarm</a>' > out/index.html
+          touch out/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
