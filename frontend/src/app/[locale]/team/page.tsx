@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import TeamDirectory from '@/components/TeamDirectory';
 import { getSite } from '@/lib/api';
 import { t } from '@/lib/i18n';
 import { isLocale, type Member } from '@/lib/types';
@@ -12,9 +11,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { title: t(locale, 'team_page_title'), description: t(locale, 'team_page_text'), alternates: { canonical: `/${locale}/team` } };
 }
 
-function Node({ m, top }: { m: Member; top?: boolean }) {
+function Node({ m }: { m: Member }) {
   return (
-    <div className={`node${top ? ' top' : ''}`}>
+    <div className="node">
       {m.photo ? <img src={m.photo} alt="" /> : <span className="photo round" style={{ width: 56, height: 56, flex: 'none' }} />}
       <div>
         <div className="n">{m.name}</div>
@@ -35,8 +34,9 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
   const roots = team.filter((m) => !m.parent_id || !ids.has(m.parent_id));
   const childrenOf = (id: number) => team.filter((m) => m.parent_id === id);
   const top = roots[0];
-  const level1 = top ? [...roots.slice(1), ...childrenOf(top.id)] : [];
-  const groups = level1.map((p) => ({ parent: p, members: childrenOf(p.id) })).filter((g) => g.members.length > 0);
+  // The director comes first, in the same row as the people who report to them.
+  const firstRow = top ? [top, ...roots.slice(1), ...childrenOf(top.id)] : [];
+  const groups = team.filter((m) => m.id !== top?.id).map((p) => ({ parent: p, members: childrenOf(p.id) })).filter((g) => g.members.length > 0);
 
   return (
     <>
@@ -49,17 +49,11 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
       </section>
 
       {top && (
-        <section className="section" style={{ paddingBottom: 48 }} aria-label={t(l, 'team_structure')}>
+        <section className="section" aria-label={t(l, 'team_structure')}>
           <div className="wrap org">
-            <Node m={top} top />
-            {level1.length > 0 && (
-              <>
-                <div className="vline" aria-hidden="true" />
-                <div className="level grid g-auto-200" style={{ gap: 14 }}>
-                  {level1.map((m) => <Node key={m.id} m={m} />)}
-                </div>
-              </>
-            )}
+            <div className="level grid g-auto-200" style={{ gap: 14 }}>
+              {firstRow.map((m) => <Node key={m.id} m={m} />)}
+            </div>
             {groups.map((g) => (
               <div key={g.parent.id} className="sub">
                 <div className="divider">
@@ -73,15 +67,6 @@ export default async function TeamPage({ params }: { params: Promise<{ locale: s
           </div>
         </section>
       )}
-
-      <section className="section" style={{ paddingTop: 24 }}>
-        <div className="wrap">
-          <TeamDirectory
-            team={team}
-            labels={{ title: t(l, 'team_everyone'), all: t(l, 'filter_all'), lead: t(l, 'filter_lead'), staff: t(l, 'filter_staff') }}
-          />
-        </div>
-      </section>
     </>
   );
 }
